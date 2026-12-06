@@ -1,4 +1,5 @@
 #include <Geode/loader/SettingV3.hpp>
+#include <Geode/ui/Button.hpp>
 #include <class/IVManager.hpp>
 #include <class/IVSettingsLayer.hpp>
 
@@ -63,7 +64,9 @@ protected:
         } else {
             auto sprite = ButtonSprite::create("Open", "bigFont.fnt", "GJ_button_05.png");
             sprite->setScale(0.5f);
-            m_button = CCMenuItemSpriteExtra::create(sprite, this, menu_selector(UISettingsButtonSettingNodeV3::onButton));
+            m_button = Button::createWithNode(sprite, [](auto) {
+                SettingsLayer::create(LevelSettingsType::Classic, false)->show();
+            });
 
             this->getButtonMenu()->addChildAtPosition(m_button, Anchor::Center);
         }
@@ -73,11 +76,8 @@ protected:
     void onCommit() override {}
     void onResetToDefault() override {}
 
-    void onButton(CCObject*) {
-        SettingsLayer::create(LevelSettingsType::Classic, false)->show();
-    }
 protected:
-    CCMenuItemSpriteExtra* m_button{};
+    Button* m_button{};
     CCLabelBMFont* m_disableText{};
 };
 

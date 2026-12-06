@@ -72,6 +72,7 @@ bool SettingsLayer::init(bool enableGeodeSettingButton) {
     );
 
     this->updateSettingNodes();
+    geode::cocos::handleTouchPriority(this);
     return true;
 }
 
